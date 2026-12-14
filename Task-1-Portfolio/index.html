@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Portfolio of Nalin Tuscano — Frontend Web Developer and B.Tech Information Technology student at St. Francis Institute of Technology, Mumbai."
+  />
+  <title>Nalin Tuscano | Frontend Web Developer</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+  <!-- Dark theme by default; restore user preference before first paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        var theme = saved === "light" || saved === "dark" ? saved : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Header & Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Nalin Tuscano Home">
+        <span class="brand-mark" aria-hidden="true">NT</span>
+        <span class="brand-name">Nalin Tuscano</span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#resume" class="nav-link">Resume</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to light theme"
+          aria-pressed="true"
+          title="Toggle dark/light theme"
+        >
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation" hidden>
+      <ul class="mobile-nav-list">
+        <li><a href="#home" class="mobile-nav-link">Home</a></li>
+        <li><a href="#about" class="mobile-nav-link">About</a></li>
+        <li><a href="#skills" class="mobile-nav-link">Skills</a></li>
+        <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
+        <li><a href="#resume" class="mobile-nav-link">Resume</a></li>
+        <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero section" id="home" aria-labelledby="hero-title">
+      <div class="container hero-layout">
+        <div class="hero-inner">
+          <p class="eyebrow">Hello, I'm</p>
+          <h1 class="hero-title" id="hero-title">Nalin Tuscano</h1>
+          <p class="hero-role">Frontend Web Developer</p>
+          <p class="hero-intro" id="hero-intro">
+            B.Tech Information Technology student at St. Francis Institute of Technology, Mumbai,
+            passionate about web development, software engineering, and AI.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            <span id="hero-resume-action"></span>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrap" id="hero-photo-wrap" hidden></div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section section-alt" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Introduction</p>
+          <h2 class="section-title" id="about-heading">About Me</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-content" id="about-content">
+            <p>
+              I am a B.Tech Information Technology student at St. Francis Institute of Technology,
+              Mumbai, with a strong interest in frontend web development, programming, and building
+              useful software projects.
+            </p>
+            <p>
+              I focus on writing clean, responsive, and accessible code using core web technologies
+              while continuously strengthening my fundamentals in software engineering and AI.
+            </p>
+          </div>
+
+          <aside class="about-details" aria-label="Education and Interests">
+            <div class="detail-card">
+              <h3 class="detail-label">Education</h3>
+              <p class="detail-value">B.Tech Information Technology</p>
+              <p class="detail-sub">St. Francis Institute of Technology, Mumbai</p>
+            </div>
+            <div class="detail-card">
+              <h3 class="detail-label">Focus Areas</h3>
+              <ul class="interest-list">
+                <li>Web Development</li>
+                <li>Software Engineering</li>
+                <li>AI</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Technical Stack</p>
+          <h2 class="section-title" id="skills-heading">Skills</h2>
+          <p class="section-subtitle">
+            Languages, web technologies, and tools I use to build software projects.
+          </p>
+        </div>
+
+        <ul class="skills-badges" id="skills-grid">
+          <!-- Populated dynamically from js/config.js -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section section-alt" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Selected Work</p>
+          <h2 class="section-title" id="projects-heading">Projects</h2>
+          <p class="section-subtitle">
+            Click any project card to view its details, or open its GitHub repository directly.
+          </p>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Populated dynamically from js/config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section class="section resume-section" id="resume" aria-labelledby="resume-heading">
+      <div class="container">
+        <div class="resume-card">
+          <div class="resume-copy">
+            <p class="section-kicker">Curriculum Vitae</p>
+            <h2 class="section-title" id="resume-heading">Resume</h2>
+            <p class="resume-text" id="resume-status-text">
+              Download my resume to view my education, technical skills, and project experience.
+            </p>
+          </div>
+          <div class="resume-action" id="resume-action">
+            <!-- Rendered by js/main.js based on PORTFOLIO_CONFIG.resume.url -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-alt" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Get In Touch</p>
+          <h2 class="section-title" id="contact-heading">Contact</h2>
+          <p class="section-subtitle">
+            Feel free to reach out via email or connect with me on GitHub and LinkedIn.
+          </p>
+        </div>
+
+        <div class="contact-grid" id="contact-grid">
+          <!-- Populated dynamically from js/config.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        &copy; <span id="current-year"></span> Nalin Tuscano.
+      </p>
+      <a href="#top" class="back-to-top">Back to top</a>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div
+    class="modal-backdrop"
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-dialog" role="document">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">Project Details</p>
+          <h2 class="modal-title" id="modal-title"></h2>
+        </div>
+        <button
+          type="button"
+          class="icon-btn modal-close"
+          id="modal-close"
+          aria-label="Close project details"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-description" id="modal-description"></p>
+
+        <div class="modal-block">
+          <h3 class="modal-subheading">Technologies</h3>
+          <ul class="tag-list" id="modal-tech"></ul>
+        </div>
+      </div>
+
+      <div class="modal-footer" id="modal-links"></div>
+    </div>
+  </div>
+
+  <!-- Live Status Toast for Unconfigured Resume -->
+  <div class="status-toast" id="status-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
